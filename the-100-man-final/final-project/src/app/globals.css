@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-dm-serif);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* The $100 Man brand palette */
+  --color-forest: #10201b;
+  --color-gold: #d9b15d;
+  --color-cream: #f7f4ec;
+  --color-ink: #13241f;
+  --color-sage: #53635d;
+  --color-moss: #557b54;
+  --color-cream-white: #fcf8ed;
+  --color-sage-surface: #e2e9de;
+  --color-light-cream: #f0ede4;
+  --color-muted-gray: #91a097;
+  --color-error: #c0392b;
+
+  --background: #f7f4ec;
+  --foreground: #13241f;
+  --card: #ffffff;
+  --card-foreground: #13241f;
+  --popover: #ffffff;
+  --popover-foreground: #13241f;
+  --primary: #10201b;
+  --primary-foreground: #fcf8ed;
+  --secondary: #e2e9de;
+  --secondary-foreground: #13241f;
+  --muted: #f0ede4;
+  --muted-foreground: #53635d;
+  --accent: #d9b15d;
+  --accent-foreground: #10201b;
+  --destructive: #c0392b;
+  --border: rgba(19, 36, 31, 0.1);
+  --input: rgba(19, 36, 31, 0.12);
+  --ring: #557b54;
+  --chart-1: #557b54;
+  --chart-2: #d9b15d;
+  --chart-3: #53635d;
+  --chart-4: #e2e9de;
+  --chart-5: #10201b;
+  --sidebar: #fcf8ed;
+  --sidebar-foreground: #13241f;
+  --sidebar-primary: #10201b;
+  --sidebar-primary-foreground: #fcf8ed;
+  --sidebar-accent: #e2e9de;
+  --sidebar-accent-foreground: #13241f;
+  --sidebar-border: rgba(19, 36, 31, 0.1);
+  --sidebar-ring: #557b54;
+}
+
+.dark {
+  --background: #10201b;
+  --foreground: #fcf8ed;
+  --card: #16302a;
+  --card-foreground: #fcf8ed;
+  --popover: #16302a;
+  --popover-foreground: #fcf8ed;
+  --primary: #d9b15d;
+  --primary-foreground: #10201b;
+  --secondary: #1d3a32;
+  --secondary-foreground: #fcf8ed;
+  --muted: #1d3a32;
+  --muted-foreground: #91a097;
+  --accent: #d9b15d;
+  --accent-foreground: #10201b;
+  --destructive: #e74c3c;
+  --border: rgba(252, 248, 237, 0.1);
+  --input: rgba(252, 248, 237, 0.15);
+  --ring: #d9b15d;
+  --sidebar: #16302a;
+  --sidebar-foreground: #fcf8ed;
+  --sidebar-primary: #d9b15d;
+  --sidebar-primary-foreground: #10201b;
+  --sidebar-accent: #1d3a32;
+  --sidebar-accent-foreground: #fcf8ed;
+  --sidebar-border: rgba(252, 248, 237, 0.1);
+  --sidebar-ring: #d9b15d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01";
+  }
+}
+
+/* ── Design system utility classes ────────────────────────────── */
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-moss);
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(19, 36, 31, 0.14);
+  background: #ffffff;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.95rem;
+  color: #13241f;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+.field-input::placeholder {
+  color: #91a097;
+}
+.field-input:focus {
+  border-color: #557b54;
+  box-shadow: 0 0 0 3px rgba(85, 123, 84, 0.16);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+
+/* Subtle dotted grid pattern used behind the hero. */
+.dot-grid {
+  background-image: radial-gradient(rgba(217, 177, 93, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Custom scrollbar for long lists / dialogs */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(83, 99, 93, 0.4) transparent;
+}
+.scroll-area::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  background-color: rgba(83, 99, 93, 0.4);
+  border-radius: 999px;
+}
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
